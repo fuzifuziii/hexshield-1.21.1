@@ -1,0 +1,46 @@
+{
+  "name": "hexshield.entry.mobithysts",
+    "category": "hexcasting:patterns/spells",
+  "icon": "hexshield:dragonyst",
+  "sortnum": 201,
+  "advancement": "minecraft:end/kill_dragon",
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "hexshield.page.mobithysts.desc"
+    },
+    {
+      "type": "patchouli:text",
+      "text": ""
+    },
+    {
+      "type": "patchouli:spotlight",
+      "text": "hexshield.page.mobithysts.crafting.wardenyst",
+      "item": "hexshield:wardenyst",
+      "link_recipe": false
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexshield:craft_wardenyst",
+      "anchor": "hexshield:craft_wardenyst",
+      "input": "item: Warden Soul",
+      "output": "",
+      "text": "hexshield.page.mobithysts.wardenyst"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "text": "hexshield.page.mobithysts.crafting.dragonyst",
+      "item": "hexshield:dragonyst",
+      "link_recipe": false
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexshield:craft_dragonyst",
+      "anchor": "hexshield:craft_dragonyst",
+      "input": "item: Dragon Soul",
+      "output": "",
+      "text": "hexshield.page.mobithysts.dragonyst"
+    }
+  ]
+}

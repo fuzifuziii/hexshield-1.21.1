@@ -1,0 +1,35 @@
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    modImplementation "net.fabricmc:fabric-language-kotlin:${project.fabric_kotlin_version}"
+
+    modImplementation "dev.architectury:architectury-fabric:${project.architectury_version}"
+
+	compileOnly(annotationProcessor("com.github.llamalad7.mixinextras:mixinextras-common:${mixinExtrasVersion}"))
+    runtimeOnly(include("com.github.llamalad7.mixinextras:mixinextras-fabric:${mixinExtrasVersion}"))
+
+    modImplementation "at.petra-k.hexcasting:hexcasting-fabric-$minecraft_version:$hexcastingVersion"
+    modImplementation "curse.maven:hexgloop-$hexgloopCurseProject:$hexgloopCurseFile"
+    modImplementation "maven.modrinth:hexlink:$hexlinkVersion-fabric"
+
+    modImplementation "maven.modrinth:wnboi:${wnboiVersion}-fabric"
+    modImplementation "at.petra-k.paucal:paucal-fabric-$minecraft_version:$paucalVersion"
+    modImplementation "vazkii.patchouli:Patchouli:${minecraft_version}-${patchouliVersion}-FABRIC"
+    modImplementation "dev.emi:trinkets:${trinkets_version}"
+
+    modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-api:${cardinalComponentsVersion}"
+    modImplementation "com.jamieswhiteshirt:reach-entity-attributes:${entityReachVersion}"
+    include "com.jamieswhiteshirt:reach-entity-attributes:${entityReachVersion}"
+
+    modImplementation "io.github.tropheusj:serialization-hooks:${serializationHooksVersion}"
+    include "io.github.tropheusj:serialization-hooks:${serializationHooksVersion}"
+
+//    modImplementation "maven.modrinth:lithium:${lithiumVersion}"
+//    modRuntimeOnly "maven.modrinth:phosphor:${phosphorVersion}"
+//    modImplementation "maven.modrinth:sodium:${sodiumVersion}"
+
+    modRuntimeOnly "maven.modrinth:tooltipfix:${tooltipfixVersion}"
+}

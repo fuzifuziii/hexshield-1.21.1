@@ -1,0 +1,29 @@
+{
+    "name": "hexshield.entry.create_philosopher_battery",
+    "category": "hexcasting:patterns/spells",
+    "icon": "hexshield:philosopher_battery",
+    "sortnum": 200,
+    "advancement": "hexcasting:root",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "hexshield.page.create_philosopher_battery.0"
+        },
+        {
+            "type": "patchouli:text",
+            "text": "hexshield.page.create_philosopher_battery.1"
+        },
+        {
+            "type": "hexcasting:pattern",
+            "op_id": "hexshield:philosopher_battery",
+            "anchor": "hexshield:philosopher_battery",
+            "input": "item: phial, num: capacity",
+            "output": "",
+            "text": ""
+        },
+        {
+            "type": "patchouli:text",
+            "text": "hexshield.page.create_philosopher_battery.2"
+        }
+    ]
+}

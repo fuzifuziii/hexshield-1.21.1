@@ -1,0 +1,21 @@
+{
+    "name": "hexshield.entry.heartwhisper",
+    "category": "hexcasting:patterns/spells",
+    "icon": "minecraft:poppy",
+    "sortnum": 30,
+    "advancement": "hexcasting:root",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "hexshield.page.heartwhisper.0"
+        },
+        {
+            "type": "hexcasting:pattern",
+            "op_id": "hexshield:heartwhisper",
+            "anchor": "hexshield:heartwhisper",
+            "input": "entity: target",
+            "output": "",
+            "text": ""
+        }
+    ]
+}

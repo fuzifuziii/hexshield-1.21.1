@@ -1,0 +1,182 @@
+plugins {
+	id 'java-library'
+	id 'maven-publish'
+	id 'net.neoforged.moddev' version '2.0.141'
+	id 'idea'
+	id 'org.jetbrains.kotlin.jvm' version '2.3.21'
+}
+
+version = project.mod_version
+group = project.mod_group_id
+
+base {
+	archivesName = project.mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+kotlin {
+	jvmToolchain(21)
+}
+
+repositories {
+	maven { url = 'https://maven.blamejared.com' }
+	maven { url = 'https://maven.parchmentmc.org' }
+	maven { url = 'https://thedarkcolour.github.io/KotlinForForge/' }
+	exclusiveContent {
+		forRepository {
+			flatDir { dirs "../../hexgloop-1.21.1/libs" }
+		}
+		filter { includeGroup "libs" }
+	}
+	maven { url = 'https://maven.architectury.dev/' }
+	maven { url = 'https://api.modrinth.com/maven' }
+	mavenCentral()
+}
+
+neoForge {
+	version = project.neo_version
+	parchment {
+		mappingsVersion = project.parchment_mappings_version
+		minecraftVersion = project.parchment_minecraft_version
+	}
+	runs {
+		client { client() }
+		server { server(); programArgument '--nogui' }
+		configureEach {
+			systemProperty 'forge.logging.markers', 'REGISTRIES'
+			logLevel = org.slf4j.event.Level.INFO
+		}
+	}
+	mods {
+		"${mod_id}" { sourceSet(sourceSets.main) }
+	}
+}
+
+configurations {
+	runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    compileOnly("maven.modrinth:emi:1.1.24+1.21.1+neoforge")
+	implementation("libs:hexcasting-neoforge-$minecraft_version:$hexcasting_version")
+	implementation("libs:paucal:$paucal_version+$minecraft_version-neoforge")
+	implementation("libs:moreiotas-${moreiotas_version}-${minecraft_version}-devel-pre-${moreiotas_pre_num}")
+	implementation("vazkii.patchouli:Patchouli:$minecraft_version-$patchouli_version-NEOFORGE")
+	implementation("thedarkcolour:kotlinforforge-neoforge:$kff_version")
+	implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8"
+	implementation("dev.architectury:architectury-neoforge:$architectury_api_version")
+	localRuntime("maven.modrinth:inline:$minecraft_version-$inline_version-neoforge")
+	localRuntime("maven.modrinth:caelus:$caelus_version-neoforge")
+
+	// Mixin is supplied by NeoForge and the mappings environment.
+	compileOnly("io.github.llamalad7:mixinextras-neoforge:$mixinextras_version")
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    jvmArgs '-Dfile.encoding=UTF-8'
+    // Windows Gradle workers can lose non-ASCII classpath directories when starting Java.
+    // Stage only those directories; dependency jars and test discovery stay unchanged.
+    doFirst {
+        if (System.getProperty('os.name').startsWith('Windows')) {
+            def root = new File(System.getenv('LOCALAPPDATA'), "Temp/opencode/hexshield-tests-${projectDir.absolutePath.hashCode()}")
+            classpath = files(classpath.files.collect { entry ->
+                if (entry.isDirectory() && !entry.absolutePath.chars().allMatch { it < 128 }) {
+                    def staged = new File(root, Integer.toHexString(entry.absolutePath.hashCode()))
+                    project.copy { from entry; into staged }
+                    return staged
+                }
+                entry
+            })
+        }
+    }
+}
+
+tasks.register('verifyBookResources') {
+    group = 'verification'
+    inputs.dir('src/main/resources')
+    doLast {
+        def parser = new groovy.json.JsonSlurper()
+        def resources = file('src/main/resources')
+        def languages = ['en_us', 'ru_ru'].collectEntries { language ->
+            [(language): parser.parse(new File(resources, "assets/hexshield/lang/${language}.json"), 'UTF-8')]
+        }
+        def entries = fileTree(new File(resources, 'assets/hexcasting/patchouli_books/thehexbook')).matching { include '**/*.json' }
+        entries.each { entry ->
+            def json = parser.parse(entry, 'UTF-8')
+            (json.pages ?: []).each { page ->
+                if (page.op_id?.startsWith('hexshield:')) languages.each { language, translations ->
+                    assert translations["hexcasting.action.${page.op_id}".toString()]: "Missing ${language} action name: ${page.op_id}"
+                }
+                if (page.recipe?.startsWith('hexshield:')) {
+                    def recipe = new File(resources, "data/hexshield/recipe/${page.recipe.substring('hexshield:'.length())}.json")
+                    assert recipe.isFile(): "Missing book recipe: ${page.recipe}"
+                    assert parser.parse(recipe, 'UTF-8').result.id: "Recipe result needs an id: ${recipe}"
+                }
+            }
+            assert !(json.icon instanceof String && json.icon ==~ /[^\[]+\{.*/): "Legacy item NBT in ${entry}"
+        }
+        println("Validated ${entries.size()} book resources and both action translations")
+    }
+}
+tasks.named('check') { dependsOn 'verifyBookResources' }
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+	def replaceProperties = [
+		minecraft_version: minecraft_version,
+		minecraft_version_range: minecraft_version_range,
+		neo_version: neo_version,
+		loader_version_range: loader_version_range,
+		mod_id: mod_id,
+		mod_name: mod_name,
+		mod_license: mod_license,
+		mod_version: mod_version,
+		mod_authors: mod_authors,
+		mod_description: mod_description
+	]
+	inputs.properties replaceProperties
+	expand replaceProperties
+	from "src/main/templates"
+	into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+// These legacy Fabric mixins are being replaced with NeoForge/Mojmap equivalents.
+sourceSets.main.java.exclude(
+	'com/defaulteugene/hexshield/mixin/client/**',
+	'com/defaulteugene/hexshield/mixin/common/MixinCastingContext.java',
+	'com/defaulteugene/hexshield/mixin/api/HexPatternMatcher.java',
+	'com/defaulteugene/hexshield/mixin/api/StyledOrderedText.java',
+	'com/defaulteugene/hexshield/utils/ImageUtil.java'
+)
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.compilerArgs += ['-Xmaxerrs', '10000']
+}
+
+java { withSourcesJar() }
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_${project.base.archivesName.get()}"}
+	}
+
+	exclude ("**/dev/**")
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			artifactId = project.mod_id
+			from components.java
+		}
+	}
+
+	repositories {
+	}
+}

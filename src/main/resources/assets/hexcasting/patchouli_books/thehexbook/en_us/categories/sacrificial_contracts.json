@@ -1,0 +1,7 @@
+{
+  "name": "hexshield.entry.sacrificial_contracts",
+  "icon": "minecraft:wither_rose",
+  "description": "hexshield.entry.sacrificial_contracts.desc",
+  "parent": "hexcasting:patterns",
+  "sortnum": 1000
+}

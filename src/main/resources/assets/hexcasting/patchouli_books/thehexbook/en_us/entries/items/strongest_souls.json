@@ -1,0 +1,30 @@
+{
+  "name": "hexshield.entry.strongest_souls",
+    "category": "hexcasting:items",
+  "icon": "hexshield:dragon_soul",
+  "sortnum": 201,
+  "advancement": "minecraft:end/kill_dragon",
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "hexshield.page.strongest_souls.1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hexshield.page.strongest_souls.2"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "text": "hexshield.page.strongest_souls.3",
+      "item": "hexshield:warden_soul",
+      "link_recipe": false
+    },
+    {
+      "type": "patchouli:spotlight",
+      "text": "hexshield.page.strongest_souls.4",
+      "item": "hexshield:dragon_soul",
+      "link_recipe": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+    "name": "hexshield.entry.contract.cursed",
+    "category": "hexcasting:sacrificial_contracts",
+    "icon": "minecraft:wither_rose",
+    "sortnum": 4,
+    "advancement": "hexcasting:root",
+    "pages": [
+        {
+            "type": "hexcasting:pattern",
+            "op_id": "hexshield:cursed_contract",
+            "anchor": "hexshield:cursed_contract",
+            "input": "2000 AD",
+            "output": "",
+            "text": "hexshield.page.contract.desc.unsign"
+        },
+        {
+            "type": "patchouli:text",
+            "text": "hexshield.page.contract.cursed.0"
+        }
+    ]
+}

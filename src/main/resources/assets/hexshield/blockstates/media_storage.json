@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "hexshield:block/media_storage"
+    }
+  }
+}

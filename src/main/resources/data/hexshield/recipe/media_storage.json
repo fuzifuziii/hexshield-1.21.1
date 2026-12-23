@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "d": {
+      "item": "hexshield:dragonyst"
+    },
+    "s": {
+      "item": "minecraft:nether_star"
+    },
+    "b": {
+      "item": "hexcasting:slate_block"
+    },
+    "n": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "N": {
+      "item": "minecraft:netherite_block"
+    }
+  },
+  "pattern": [
+    "ndn",
+    "dsd",
+    "bNb"
+  ],
+  "result": {
+    "id": "hexshield:media_storage",
+    "count": 1
+  }
+}

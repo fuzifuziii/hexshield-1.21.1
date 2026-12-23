@@ -1,0 +1,26 @@
+{
+    "name": "hexshield.entry.media_storage",
+    "icon": "hexshield:media_storage",
+    "category": "hexcasting:items",
+    "sortnum": 11,
+    "advancement": "hexcasting:root",
+    "pages": [
+      {
+        "type": "patchouli:text",
+        "text": "hexshield.page.media_storage.0"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "hexshield.page.media_storage.1"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "hexshield.page.media_storage.2"
+      },
+      {
+        "type": "patchouli:crafting",
+        "text": "hexshield.page.media_storage.desc",
+        "recipe": "hexshield:media_storage"
+      }
+    ]
+}
